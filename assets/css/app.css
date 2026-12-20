@@ -1,0 +1,128 @@
+/* Extra TV — Ortak stiller (Tailwind CDN üzerine ek) */
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0d111b; }
+::-webkit-scrollbar-thumb { background: #242e47; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #334163; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+.live-dot { animation: pulseDot 1.5s infinite ease-in-out; }
+
+@keyframes scanMove {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+.scanline-bar { animation: scanMove 4.5s linear infinite; }
+
+@keyframes eqBar {
+  0%, 100% { height: 25%; }
+  50% { height: 100%; }
+}
+.eq-1 { animation: eqBar 0.85s ease-in-out infinite; }
+.eq-2 { animation: eqBar 0.65s ease-in-out 0.15s infinite; }
+.eq-3 { animation: eqBar 0.95s ease-in-out 0.3s infinite; }
+
+/* Radyo ekranı ekolayzer çubukları */
+.radio-eq span {
+  display: block;
+  width: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(to top, #ef4444, #f59e0b);
+  animation: eqBar 1s ease-in-out infinite;
+  height: 30%;
+}
+.radio-eq.paused span { animation-play-state: paused; opacity: 0.4; }
+
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.disc-spin { animation: spinSlow 9s linear infinite; }
+.disc-spin.paused { animation-play-state: paused; }
+
+/* Oynatıcı kontrol çubuğu: fare hareketsizken gizlenir */
+#playerStage .player-chrome { transition: opacity 0.25s ease, transform 0.25s ease; }
+#playerStage.chrome-hidden .player-chrome { opacity: 0; transform: translateY(6px); pointer-events: none; }
+#playerStage.chrome-hidden { cursor: none; }
+
+#playerStage:fullscreen { border-radius: 0; border: 0; }
+#playerStage:fullscreen .aspect-wrap { aspect-ratio: auto; height: 100%; }
+
+/* TV tarzı kanal ekranı (OSD) */
+@keyframes osdIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.osd-in { animation: osdIn 0.25s ease-out; }
+
+/* Ses seviyesi kaydırıcısı */
+input[type='range'].xtv-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.25);
+  outline: none;
+}
+input[type='range'].xtv-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #fff;
+  cursor: pointer;
+}
+input[type='range'].xtv-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 9999px;
+  background: #fff;
+  cursor: pointer;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner { animation: spin 0.9s linear infinite; }
+
+/* Toast bildirimleri */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.toast-in { animation: toastIn 0.2s ease-out; }
+
+/* Yönetim paneli sürükle-bırak */
+.drag-over { outline: 2px dashed #ef4444; outline-offset: 2px; }
+.dragging { opacity: 0.45; }
+
+.field {
+  width: 100%;
+  background: #131826;
+  color: #fff;
+  font-size: 0.875rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #242e47;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.field:focus { border-color: #ef4444; }
+.field::placeholder { color: #64748b; }
+.field-label { display: block; font-size: 0.75rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.375rem; }
+
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.35rem;
+  background: #192033;
+  border: 1px solid #242e47;
+  color: #e2e8f0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot, .scanline-bar, .eq-1, .eq-2, .eq-3, .radio-eq span, .disc-spin { animation: none !important; }
+}

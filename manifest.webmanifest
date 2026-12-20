@@ -1,0 +1,25 @@
+{
+  "name": "Extra TV — Canlı Yayın Portalı",
+  "short_name": "Extra TV",
+  "description": "Kendi video ve müzik listelerinizden TV ve radyo gibi canlı yayın akışları oluşturun.",
+  "lang": "tr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#07090f",
+  "theme_color": "#0d111b",
+  "categories": ["entertainment", "music", "video"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Yönetim Paneli", "short_name": "Yönetim", "url": "./#admin", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
